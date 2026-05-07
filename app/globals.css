@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --background: #080a0f;
+  --foreground: #f7fafc;
+  --panel: rgba(255, 255, 255, 0.08);
+  --panel-muted: rgba(255, 255, 255, 0.05);
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --ink-soft: #a8b3c2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(45, 212, 191, 0.18), transparent 34rem),
+    radial-gradient(circle at top right, rgba(249, 115, 22, 0.1), transparent 30rem),
+    linear-gradient(180deg, #080a0f 0%, #101115 52%, #080a0f 100%),
+    var(--background);
+  color: var(--foreground);
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #2dd4bf;
+  color: #06100f;
+}
+
+.glass-card {
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.045));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(18px);
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(14px);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #f8fafc, #99f6e4 44%, #fed7aa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media print {
+  header,
+  button,
+  [role="tablist"] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .glass-card,
+  .glass-panel {
+    border: 1px solid #d1d5db !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    color: #111827 !important;
+  }
+}
